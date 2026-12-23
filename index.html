@@ -43,6 +43,7 @@ details[open] summary::after{content:"–"}
 details p{margin:12px 0 0;font-size:15px;line-height:1.6;color:#6A6461}
 .btn,.btnW{white-space:nowrap}
 .hero-photo{background-image:url(hero.jpg);background-size:cover;background-position:100% 0%;background-repeat:no-repeat}
+.m-frame{scroll-margin-top:16px}
 .m-only{display:none}
 @media (max-width:600px){
 
@@ -149,8 +150,8 @@ details.faq2 p{font-size:16px !important}
         <div style="max-width: 480px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; background: transparent; padding: 0">
           
           <div class="m-hbtns" style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center">
-            <a href="https://forms.yandex.ru/u/6a1ac5dde010dbd3adb56b90/" style="background: #B8687C; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 40px; font-size: 15px; font-weight: 600">Записаться на массаж</a>
-            <a href="https://forms.yandex.ru/u/6b1acb3397a377985605f731/" style="background: transparent; color: #3F3F3F; text-decoration: none; padding: 15px 27px; border-radius: 40px; font-size: 15px; font-weight: 600; border: 1.5px solid #3F3F3F">Онлайн-консультация</a>
+            <a href="#mcard" data-act="goM" style="background: #B8687C; color: #FFFFFF; text-decoration: none; padding: 16px 28px; border-radius: 40px; font-size: 15px; font-weight: 600">Записаться на массаж</a>
+            <a href="#consult" data-act="goC" style="background: transparent; color: #3F3F3F; text-decoration: none; padding: 15px 27px; border-radius: 40px; font-size: 15px; font-weight: 600; border: 1.5px solid #3F3F3F">Онлайн-консультация</a>
           </div>
         </div>
         </div>
@@ -205,7 +206,7 @@ details.faq2 p{font-size:16px !important}
   <section id="massage" class="m-sec-b" style="padding: 0 20px 104px">
     <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start">
 
-      <div class="m-frame" style="background: linear-gradient(120deg, #F5E6DD 0%, #F2D6D0 100%); border-radius: 28px; padding: 24px; display: flex">
+      <div id="mcard" class="m-frame" style="background: linear-gradient(120deg, #F5E6DD 0%, #F2D6D0 100%); border-radius: 28px; padding: 24px; display: flex">
         <div class="m-mcard" style="flex: 1; min-height: 300px; background: #FFFFFF; border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
           <div><span class="pill">Москва · выезд на дом</span></div>
           <h2 class="h2" style="font-size: clamp(28px, 3vw, 36px)">Массаж у вас дома</h2>
@@ -359,10 +360,12 @@ details.faq2 p{font-size:16px !important}
   var A = {
     prev: function(){ stop(); go(-1); }, next: function(){ stop(); go(1); },
     openAbout: function(){ st.about = true; }, closeAbout: function(){ st.about = false; st.cert = -1; },
-    closeCert: function(){ st.cert = -1; }, toggleM: function(){ st.m = !st.m; }, toggleC: function(){ st.c = !st.c; }
+    closeCert: function(){ st.cert = -1; }, toggleM: function(){ st.m = !st.m; }, toggleC: function(){ st.c = !st.c; },
+    goM: function(){ st.m = true; setTimeout(function(){ document.getElementById('mcard').scrollIntoView({behavior:'smooth', block:'start'}); }, 30); },
+    goC: function(){ st.c = true; setTimeout(function(){ document.getElementById('consult').scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
   };
   C.forEach(function(_, k){ A['cert' + k] = function(){ st.cert = k; }; });
-  $$('[data-act]').forEach(function(e){ e.addEventListener('click', function(){ var f = A[e.getAttribute('data-act')]; if (f) { f(); render(); } }); });
+  $$('[data-act]').forEach(function(e){ e.addEventListener('click', function(ev){ if (e.tagName === 'A') ev.preventDefault(); var f = A[e.getAttribute('data-act')]; if (f) { f(); render(); } }); });
   document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape' && st.about) { A.closeAbout(); render(); } });
   renderR(); render(); timer = setInterval(function(){ go(1); }, 7000);
 })();
