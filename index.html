@@ -361,8 +361,8 @@ details.faq2 p{font-size:16px !important}
     prev: function(){ stop(); go(-1); }, next: function(){ stop(); go(1); },
     openAbout: function(){ st.about = true; }, closeAbout: function(){ st.about = false; st.cert = -1; },
     closeCert: function(){ st.cert = -1; }, toggleM: function(){ st.m = !st.m; }, toggleC: function(){ st.c = !st.c; },
-    goM: function(){ st.m = true; setTimeout(function(){ document.getElementById('mcard').scrollIntoView({behavior:'smooth', block:'start'}); }, 30); },
-    goC: function(){ st.c = true; setTimeout(function(){ document.getElementById('consult').scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
+    goM: function(){ setTimeout(function(){ document.getElementById('mcard').scrollIntoView({behavior:'smooth', block:'start'}); }, 30); },
+    goC: function(){ setTimeout(function(){ document.getElementById('consult').scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
   };
   C.forEach(function(_, k){ A['cert' + k] = function(){ st.cert = k; }; });
   $$('[data-act]').forEach(function(e){ e.addEventListener('click', function(ev){ if (e.tagName === 'A') ev.preventDefault(); var f = A[e.getAttribute('data-act')]; if (f) { f(); render(); } }); });
